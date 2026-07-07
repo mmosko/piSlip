@@ -1,0 +1,51 @@
+/* ****************************************************************
+ * Copyright Stanford University 1998,99 - All Rights Reserved
+ ****************************************************************** 
+
+ * Permission to use, copy, modify, and distribute this software 
+ * and its documentation for any purpose is hereby granted without 
+ * fee, provided that the above copyright notice appears in all copies
+ * and that both the copyright notice, this permission notice, and 
+ * the following disclaimer appear in supporting documentation, and 
+ * that the name of Stanford University, not be used in advertising or 
+ * publicity pertaining to distribution of the software without specific,
+ * written prior permission.
+ * 
+ * STANFORD UNIVERSITY, DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+ * SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND 
+ * FITNESS. IN NO EVENT SHALL STANFORD UNIVERSITY BE LIABLE FOR ANY 
+ * SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER 
+ * RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION 
+ * OF CONTRACT, NEGLIGENCE OR OTHER ACTION, ARISING OUT OF OR IN 
+ * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+
+
+
+#include <sys/types.h>
+//#include <sys/time.h>
+#include <time.h>
+
+void CreateRandomSeed(unsigned short seed[])
+{
+  struct timeval now;
+
+  gettimeofday(&now, (struct timezone*)0);
+  seed[0] = 0x2341 ^ now.tv_usec;
+  seed[1] = 0xabe3 ^ now.tv_usec;
+  seed[2] = 0xfe21 ^ now.tv_usec;
+}
+
+long GetRandNum(long low, long high)
+{
+  struct timeval now;
+
+  if (high <= low) return low;
+
+  gettimeofday(&now, (struct timezone*)0);
+  return ((now.tv_usec % (high - low)) + low);
+}
+
+
+
+

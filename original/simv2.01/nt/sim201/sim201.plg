@@ -1,0 +1,34 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: sim201 - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "E:\TEMP\RSP9A.tmp" with contents
+[
+/nologo /MLd /W3 /Gm /GX /ZI /Od /I "..\FABRICS" /I "..\INPUTACTIONS" /I "..\TRAFFIC" /I "..\ALGORITHMS" /I "..\OUTPUTACTIONS" /I "..\\" /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /D "LIST_MINMAX" /D "LIST_HISTOGRAM" /Fp"Debug/sim201.pch" /YX /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"M:\shared\cmpe254\simv2.01\nt\inputactions\utils.c"
+]
+Creating command line "cl.exe @E:\TEMP\RSP9A.tmp" 
+<h3>Output Window</h3>
+Compiling...
+utils.c
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(31) : error C2079: 'now' uses undefined struct 'timeval'
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(33) : warning C4013: 'gettimeofday' undefined; assuming extern returning int
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(34) : error C2224: left of '.tv_usec' must have struct/union type
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(35) : error C2224: left of '.tv_usec' must have struct/union type
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(36) : error C2224: left of '.tv_usec' must have struct/union type
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(41) : error C2079: 'now' uses undefined struct 'timeval'
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(46) : error C2224: left of '.tv_usec' must have struct/union type
+m:\shared\cmpe254\simv2.01\nt\inputactions\utils.c(46) : warning C4033: 'GetRandNum' must return a value
+Error executing cl.exe.
+
+
+
+<h3>Results</h3>
+utils.obj - 6 error(s), 2 warning(s)
+</pre>
+</body>
+</html>

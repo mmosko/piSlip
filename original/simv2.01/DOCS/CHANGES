@@ -1,0 +1,48 @@
+/*
+ * Copyright (c) 1998-99 Stanford University.
+ * All rights reserved.
+ *
+ * SIM - A Fixed Length Packet Simulator 
+ *
+ * Web Page : http://klamath.stanford.edu/tools/SIM
+ * Mailing List: sim-simulator@lists.stanford.edu
+ *
+ * You may modify this file as long as you reproduce this copyright 
+ * notice. We hereby disclaim any misfortunes that might happen to you due 
+ * to the use of this code.
+ */
+
+
+The following changes have been made to  SIMv2.01
+================================================
+
+1) Priorities are being supported. A new option -p for the levels of priority
+   to be supported and -r for the ratios amongst them are supported.
+
+2) Whenever a multicast option is specified but no values are given to it
+	 then the multicast fraction defaults to 0.5
+
+3) A smaller and cleaner set of algorithms are supported. So is the case
+	 for FABRICS, OUTPUTACTIONS and INPUTACTIONS.
+
+4) SAMPLE_INPUTS has sample input files.
+	 TEST_INPS and TEST_OUTPS contain test files. The outputs are available in
+	 TEST_OUTPS. checkInstall is a script to create and compare the sim outputs.
+
+SIM Time Card.
+==============
+
+Changed bernoulli_uniform.c -v2.0 - Feb 99.
+Changed bernoulli_nonuniform.c -v2.0 - Feb 99.
+Changed bursty.c -v2.0 - March 99.
+Bug Fixes done - v2.0 - 9 March.
+Bug fix for parse error from old version i.e. v1.5 -v2.0 - 10 th March
+Changed  BITMAP_BYTES from 20 to 128. - 14 March.
+SIM Mailing List Started - Sunday, 14 March.
+Added Disclaimer - March 14 th.
+Added additional checks for the priority.
+Changed lists.c as suggested by Pankaj. - Sunday 28 th March
+Changed switchStats.c -
+Added free's() to the code - March 29 th.
+Added changed output messages for stderr/stdout.
+Released version 2.01 - March 30 th 1999

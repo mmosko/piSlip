@@ -1,0 +1,45 @@
+#!/usr/bin/perl
+
+$scount = 0;
+%assoc = ("");
+
+while ($line = <STDIN> ) {
+
+	@cols = split(/,/, $line);
+	$tag = $cols[0];
+	$tag =~ tr/\t //d;
+	#print "tag: ", $tag, "\n";
+	
+	$series = $assoc{$tag};
+	#print "series: ", $series, "\n";
+	if( $series == "" ) {
+		$scount++;
+		$assoc{$tag} = $scount;
+		$series = $scount;
+	}
+
+	$M = 1;
+	$E = $cols[10];
+	#print "E: ", $E, "\n";
+
+	$data_sum[$series][$M] += $E;
+	$data_sqr[$series][$M] += $E * $E;
+	$data_cnt[$series][$M]++;
+}
+
+#@labels = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "all");
+@labels = ("1");
+
+foreach $series (keys(%assoc)) {
+	#print "Series: ", $series, "\n";
+	$index = $assoc{ $series };
+	@x = @data_cnt[$index];
+	foreach $m (@labels) {
+		$c = $data_cnt[$index][$m];
+		if( $c > 0 ) {
+			$mean = $data_sum[$index][$m] / $c;
+			$var  = $data_sqr[$index][$m] / $c - $mean * $mean;
+			printf("%20s, %3s, %12.9f, %12.9f, %5d\n", $series, $m, $mean, $var, $c);
+		}
+	}
+}

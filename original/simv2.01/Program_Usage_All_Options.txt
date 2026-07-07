@@ -1,0 +1,94 @@
+This is SIM release v2.01.
+-------------------------
+
+Options for "bernoulli_iid_uniform" traffic model:
+    -u utilization. Default: 0.500000
+    -m. If set, generate multicast cells. Default: unicast
+				If no argument is given for -m option, mcastFraction =0.5
+    -f fixed fanout for multicast cells. If not set, fanout U[0,2^N]
+	-p The number of priorities supported.
+	-r r0:r1:r2:... rN-1.
+	   Ratio of the priorities in a input. Separator is ":"
+Options for "bernoulli_iid_nonuniform" traffic model:
+    -u u0 u1 u2 u3 ... uN-1. Default: 0.500000 [ Separate with spaces.]
+    -m. If set, generate multicast cells. Default: unicast
+				If no argument is given for -m option, mcastFraction =0.5
+    -f fixed fanout for multicast cells. If not set, fanout U[0,2^N]
+	-p The number of priorities supported.
+	-r r0:r1:r2:... rN-1.
+       Ratio of the priorities in a input. Separator is ":"
+Options for "bursty" traffic model:
+    -u utilization.       Default: 0.500000
+    -b mean_burst_length. Default: 10.000000
+    -d destination switching probability. Default: 1.000000
+    -c Change destination per-cell rather than per-burst. Default: per burst
+    -m multicast cells if set. Default:unicast
+			If no argument is given for -m option, mcastFraction =0.5
+    -f fixed fanout. Default: U[0,2^N]
+	  -p The number of priorities supported.
+	  -r r0:r1:r2:... rN-1.
+	   Ratio of the priorities in a input. Separator is ":"
+Options for "keepfull" traffic model:
+    -c c0 c1 c2 c3 ... cN-1. 
+Options for "trace" traffic model:
+   "trace" can not be called from command line option
+Options for "periodicTrace" traffic model:
+    -p period 
+Options for "default" input action:
+  -m  maxCells per input buffer. Default: Infinite
+  -n  maxCells per fifo. Default: m/(# inputs)
+  -o  Measure output queueing departure times. Default: off
+Options for "fifo" scheduling algorithm:
+  -m maxCells per output buffer. Default: infinite
+Options for "pim" scheduling algorithm:
+    -n number_of_iterations. Default: 1
+Options for "slip_prime" scheduling algorithm:
+    -n number_of_iterations. Default: 1
+No Options for "maxsize" scheduling algorithm:
+No options for "mcast_random" scheduling algorithm.
+Options for "crossbar" fabric:
+  -m Compare match with maximum size
+  -o numOutputLines per output. Default: 1
+Options for "outputQueued" fabric:
+   No options for output queued fabric
+##################################################
+sim -h 
+Date Mon Oct 21 00:55:26 1996
+Machine epic1.Stanford.EDU
+##################################################
+usage: sim 
+GENERAL options:
+    -h
+    -n numswitches. Default: 1
+    -i numInputs.   Default: 8
+    -o numOutputs.  Default: 8
+    -l simulationlength. Default: 100
+    -r resetStatsTime.Default: simLength/10
+    -p Indicate progress
+    -f configFilename.Default: none
+
+Traffic Models:
+    -T trafficModel.  Default: bernoulli_iid_uniform
+----------------------------------------
+Options for "trace" traffic model:
+   "tracePacket" can not be called from command line option
+
+Input Actions:
+    -I inputAction. Default: defaultInputAction
+----------------------------------------
+
+Switch scheduling algorithms:
+    -A switchAlgorithm.  Default: none
+----------------------------------------
+
+Output Actions:
+    -O outputAction.Default: defaultOutputAction
+----------------------------------------
+
+Switch Fabrics:
+    -F switchFabric.Default: crossbar
+----------------------------------------
+Options for "atom" fabric:
+  -d  dedicatedBufferSize. Default: 48
+  -s  sharedBufferSize. Default: 32
+  -r  RoundRobin amongst inputs. Default: NO

@@ -1,0 +1,151 @@
+ACC=
+CC=$(ACC) gcc
+REMCFLAGS	  = -Wall -Wshadow -DLIST_STATS -DLIST_HISTOGRAM \
+				-I.. -I../INPUTACTIONS
+
+DEST	      = .
+
+HDRS	      = traffic.h \
+		trafficTable.h
+
+INSTALL	      = /etc/install
+
+LD	      = ld
+
+LDFLAGS	      =
+
+LIBS	      =
+
+MAKEFILE      = Makefile
+
+OBJS	      = ${SRCS:.c=.o}
+
+PRINT	      = pr
+
+PROGRAM       = traffic.o
+
+SHELL	      = /bin/sh
+
+SRCS	      = bernoulli_iid_nonuniform.c \
+		bernoulli_iid_uniform.c \
+		keepfull.c \
+		periodicTrace.c \
+		trace.c \
+		tracePacket.c \
+		packet.c \
+		vcpacket.c \
+		bursty.c
+#		tracePacketRemote.c\
+
+SYSHDRS	      =
+
+all:
+		$(MAKE) optall
+
+optall: 
+		$(MAKE) $(PROGRAM) CFLAGS="-O3 $(REMCFLAGS)"
+
+debugall:
+		$(MAKE) $(PROGRAM) CFLAGS="-g $(REMCFLAGS)"
+
+$(PROGRAM)::     $(OBJS) $(LIBS)
+		@echo "Linking clean sim: $(PROGRAM) ..."
+		$(LD) -r $(OBJS) $(LDFLAGS) $(LIBS) -o $(PROGRAM)
+		@echo "done"
+
+clean:;		rm -f $(OBJS) $(PROGRAM) core
+
+clobber:;	rm -f $(OBJS) $(PROGRAM) core tags
+
+##depend:;	@mkmf -f $(MAKEFILE) ROOT=$(ROOT)
+
+depend:;	makedepend -o.o -- $(REMCFLAGS) -- $(SRCS)
+
+echo:;		@echo $(HDRS) $(SRCS)
+
+index:;		ctags -wx $(HDRS) $(SRCS)
+
+install::	$(PROGRAM)
+		@echo Installing $(PROGRAM) in $(DEST)
+#		@-strip $(PROGRAM)
+		if [ $(DEST) != . ]; then \
+		(rm -f $(DEST)/$(PROGRAM); $(INSTALL) -f $(DEST) $(PROGRAM)); fi
+
+print:;		@$(PRINT) $(HDRS) $(SRCS)
+
+tags:           $(HDRS) $(SRCS); @ctags $(HDRS) $(SRCS)
+
+update:		$(DEST)/$(PROGRAM)
+
+###
+# DO NOT DELETE THIS LINE -- make depend depends on it.
+
+bernoulli_iid_nonuniform.o: /usr/include/stdio.h /usr/include/sys/types.h
+bernoulli_iid_nonuniform.o: /usr/include/sys/cdefs.h
+bernoulli_iid_nonuniform.o: /usr/include/machine/ansi.h
+bernoulli_iid_nonuniform.o: /usr/include/machine/types.h
+bernoulli_iid_nonuniform.o: /usr/include/machine/endian.h
+bernoulli_iid_nonuniform.o: /usr/include/stdlib.h ../sim.h
+bernoulli_iid_nonuniform.o: /usr/include/math.h ../bitmap.h ../stat.h
+bernoulli_iid_nonuniform.o: ../histogram.h ../lists.h ../switchStats.h
+bernoulli_iid_nonuniform.o: ../types.h ../latencyStats.h traffic.h
+bernoulli_iid_nonuniform.o: ../INPUTACTIONS/inputAction.h
+bernoulli_iid_nonuniform.o: /usr/include/string.h
+bernoulli_iid_uniform.o: /usr/include/stdio.h /usr/include/sys/types.h
+bernoulli_iid_uniform.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+bernoulli_iid_uniform.o: /usr/include/machine/types.h
+bernoulli_iid_uniform.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+bernoulli_iid_uniform.o: ../sim.h /usr/include/math.h ../bitmap.h ../stat.h
+bernoulli_iid_uniform.o: ../histogram.h ../lists.h ../switchStats.h
+bernoulli_iid_uniform.o: ../types.h ../latencyStats.h traffic.h
+bernoulli_iid_uniform.o: ../INPUTACTIONS/inputAction.h /usr/include/string.h
+keepfull.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+keepfull.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+keepfull.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+keepfull.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+keepfull.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+keepfull.o: ../latencyStats.h traffic.h ../INPUTACTIONS/inputAction.h
+periodicTrace.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+periodicTrace.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+periodicTrace.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+periodicTrace.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h
+periodicTrace.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h
+periodicTrace.o: ../types.h ../latencyStats.h traffic.h
+periodicTrace.o: ../INPUTACTIONS/inputAction.h
+trace.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+trace.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+trace.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+trace.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+trace.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+trace.o: ../latencyStats.h traffic.h ../INPUTACTIONS/inputAction.h
+tracePacket.o: /usr/include/signal.h /usr/include/sys/cdefs.h
+tracePacket.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+tracePacket.o: /usr/include/machine/trap.h /usr/include/machine/ansi.h
+tracePacket.o: /usr/include/string.h /usr/include/sys/types.h
+tracePacket.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+tracePacket.o: /usr/include/unistd.h /usr/include/sys/unistd.h ../sim.h
+tracePacket.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/math.h
+tracePacket.o: ../bitmap.h ../stat.h ../histogram.h ../lists.h
+tracePacket.o: ../switchStats.h ../types.h ../latencyStats.h traffic.h
+tracePacket.o: ../INPUTACTIONS/inputAction.h trace.h
+packet.o: /usr/include/stdio.h /usr/include/sys/types.h
+packet.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+packet.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+packet.o: /usr/include/stdlib.h ../sim.h /usr/include/math.h ../bitmap.h
+packet.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h ../types.h
+packet.o: ../latencyStats.h traffic.h ../INPUTACTIONS/inputAction.h
+packet.o: /usr/include/string.h
+vcpacket.o: /usr/include/stdio.h /usr/include/sys/types.h
+vcpacket.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+vcpacket.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+vcpacket.o: /usr/include/stdlib.h ../sim.h /usr/include/math.h ../bitmap.h
+vcpacket.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h ../types.h
+vcpacket.o: ../latencyStats.h traffic.h ../INPUTACTIONS/inputAction.h
+vcpacket.o: /usr/include/string.h
+bursty.o: /usr/include/stdio.h /usr/include/sys/types.h
+bursty.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+bursty.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+bursty.o: /usr/include/stdlib.h ../sim.h /usr/include/math.h ../bitmap.h
+bursty.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h ../types.h
+bursty.o: ../latencyStats.h traffic.h ../INPUTACTIONS/inputAction.h
+bursty.o: /usr/include/string.h

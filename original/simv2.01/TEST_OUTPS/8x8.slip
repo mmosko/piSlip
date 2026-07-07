@@ -1,0 +1,307 @@
+##################################################
+../sim -l1000 -f 8x8.slip 
+# Date Sat Apr 17 17:23:18 1999
+# Machine klamath
+##################################################
+
+Number of switches: 1
+
+============================================
+================ Switch 0 =================
+============================================
+Creating switch with 8 inputs, 8 outputs and 1 priorities
+InputAction: defaultInputAction
+    Max cells per input buffer: INFINITE
+    Max cells per input FIFO: INFINITE
+OutputAction: defaultOutputAction
+Fabric: crossbar
+Switch Scheduling Algorithm: slip_prime
+numIterations 2
+Input: 0  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 1  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 2  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 3  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 4  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 5  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 6  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.920000
+Input: 7  Traffic model: bernoulli_iid_uniform
+  Using default priority levels
+  Using default priority levels
+    Levels of priority 1
+priority 0  utilization 0.990000
+
+Statistics Enabled for switch: 0
+---------------------------------
+    Arrival Statistics: 
+      Enabled for i/p buffer (0,0)
+    Departures Statistics: 
+    Latency Statistics: 
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+      Enabled for i/p buffers (*,1)
+    Occupancy Statistics: 
+      Enabled for i/p buffers (1,*)
+    Arrival Histogram: 
+    Departures Histogram: 
+      Enabled for all mcast i/p buffers
+    Latency Histogram: 
+    Occupancy Histogram: 
+ResetStatsTime 500
+Resetting stats for switch: 0 at time 0
+Resetting stats for switch: 0 at time 500
+
+
+
+===============================================================
+======================== RESULTS ==============================
+===============================================================
+Simulation stopped at time: 1000
+Maximum memory used: 434176 bytes
+# Simulation runtime: 0 secs
+
+====================================================
+====================== SWITCH    0 =================
+====================================================
+  Traffic Information
+  -------------------
+  I/P  model  Util
+  0  bernoulli_iid_uniform  IN: 0.931000 OUT: 0.931000
+  (0,0)    0	0.133000
+  1  bernoulli_iid_uniform  IN: 0.919000 OUT: 0.919000
+  2  bernoulli_iid_uniform  IN: 0.923000 OUT: 0.923000
+  3  bernoulli_iid_uniform  IN: 0.924000 OUT: 0.924000
+  4  bernoulli_iid_uniform  IN: 0.927000 OUT: 0.927000
+  5  bernoulli_iid_uniform  IN: 0.910000 OUT: 0.910000
+  6  bernoulli_iid_uniform  IN: 0.909000 OUT: 0.909000
+  7  bernoulli_iid_uniform  IN: 0.988000 OUT: 0.988000
+
+
+  INPUT BUFFER ARRIVAL STATS
+  --------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    0   0   0   3.47619 1.67006 (63)
+
+  INPUT BUFFER DEPARTURE STATS
+  ----------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    No Stats Enabled. 
+
+  INPUT BUFFER LATENCY STATS
+  --------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    0   1   0   15.65517 11.22889 (58)
+    1   1   0   11.87500 7.78520 (56)
+    2   1   0   15.29167 12.94694 (72)
+    3   1   0   13.63462 9.41568 (52)
+    4   1   0   11.90566 9.42751 (53)
+    5   1   0   12.12500 9.13600 (56)
+    6   1   0   8.00000 5.14205 (59)
+    7   1   0   17.54237 10.56108 (59)
+
+  INPUT BUFFER TIME AVG OCCUPANCY STATS
+  -------------------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    1   0   0   1.70482 1.72252 (498)
+    1   1   0   1.34870 1.16506 (499)
+    1   2   0   0.94970 1.28115 (497)
+    1   3   0   2.62222 1.69512 (495)
+    1   4   0   2.01577 1.79519 (444)
+    1   5   0   2.31911 2.33344 (492)
+    1   6   0   2.20040 2.29138 (499)
+    1   7   0   1.59635 1.16983 (493)
+    1   X 14.486 4.433 (500)
+
+
+  INPUT BUFFER ARRIVAL HISTOGRAMS
+  --------------------------
+    No Histograms Enabled. 
+
+  INPUT BUFFER DEPARTURE HISTOGRAMS
+  ----------------------------
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 0 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 1 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 2 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 3 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 4 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 5 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 6 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+----------------------------------------------------------
+Histogram of "Occupancy seen by Departures" for list: Input 7 mcast buffer, pri=0
+----------------------------------------------------------
+As seen by DEPARTURES:
+Histogram: Occupancy seen by Departures
+  Bin               #    %Total  %Cumulative
+--------------------------------------------
+Total number counted: 0
+================================================
+
+  INPUT BUFFER LATENCY HISTOGRAMS
+  --------------------------
+    No Histograms Enabled. 
+
+  INPUT BUFFER TIME AVG OCCUPANCY HISTOGRAMS
+  -------------------------------------
+    No Histograms Enabled. 
+
+  OUTPUT BUFFER ARRIVAL STATS
+  ---------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER DEPARTURE STATS
+  -----------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER LATENCY STATS
+  ---------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER TIME AVG OCCUPANCY STATS
+  --------------------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+Avg Number Synchronized Output Schedulers:     0.936 1.0676629    (500)
+Avg Number of Iterations:      1.68 0.46647615    (500)
+Average Grant Latency    4.9732
+Average Accept Latency   0.0000
+
+  Latency statistics
+  ------------------
+                       Avg       SD     Number
+                     -------------------------
+     Input Latency:  16.043152 16.782622    (3731)
+    Fabric Latency:         0        0    (3731)
+    Output Latency:         0        0    (3731)
+    Switch Latency:  16.043152 16.782622    (3731)
+
+
+
+  Crossbar statistics
+  -------------------
+                       Avg       SD     Number
+                     -------------------------
+Match Size:             7.462 0.55186593    (500)
+
+  OUTPUT BURSTINESS
+  -----------------
+   O/P  Avg   SD   
+  -----------------
+    0    1.008   0.092
+    1    1.018   0.131
+    2    1.026   0.160
+    3    1.017   0.131
+    4    1.013   0.113
+    5    1.011   0.104
+    6    1.018   0.132
+    7    1.014   0.134
+-----------------------------
+Total Latency over all cells:  16.043152 16.782622    (3731)
+-----------------------------

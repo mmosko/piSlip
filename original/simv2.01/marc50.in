@@ -1,0 +1,27 @@
+# ./sim -l10000
+Numswitches 1
+Switch 0
+	Numinputs    8
+	Numoutputs   8
+	InputAction  defaultInputAction -o
+	OutputAction packetOutputAction
+	Fabric       crossbar
+	Algorithm	slip_pkt -n 2
+	0	packet	-u 0.50
+	1	packet	-u 0.50
+	2	packet	-u 0.50
+	3	packet	-u 0.50
+	4	packet	-u 0.50
+	5	packet	-u 0.50
+	6	packet	-u 0.50
+	7	packet	-u 0.50
+	Stats
+		Arrivals    (0,0)
+		Departures
+		Latency     (*,1)
+		Occupancy   (1,*)
+	Histograms
+		Arrivals 
+		Departures  (*,m)
+		Latency 
+		Occupancy   

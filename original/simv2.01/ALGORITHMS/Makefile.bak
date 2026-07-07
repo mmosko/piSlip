@@ -1,0 +1,187 @@
+ACC=
+CC=$(ACC) gcc
+REMCFLAGS	      =  -Wall -Wshadow -I.. -DLIST_HISTOGRAM -DLIST_STATS
+
+DEST	      = .
+
+HDRS	      = algorithm.h\
+		algorithmTable.h\
+		assign2.h\
+		miscfns.h\
+		pim.h\
+		rr.h\
+		scheduleStats.h\
+
+INSTALL	      = /etc/install
+
+LD	      = ld
+
+LDFLAGS	      =
+
+LIBS	      = 
+
+OBJS	      = ${SRCS:.c=.o}
+
+PRINT	      = pr
+
+PROGRAM       = algorithms.o
+
+SHELL	      = /bin/sh
+
+SRCS	      = ap2driver.c \
+		assign2sap.c \
+		fifo.c \
+		maxsize.c \
+		mcast_random.c \
+		miscfns.c\
+		nullSchedulingAlgorithm.c \
+		pim.c \
+		pri_fifo.c \
+		pri_mcast_random.c \
+		pri_slip_prime.c\
+		pri_combo.c\
+		scheduleStats.c \
+		slip_prime.c  \
+		slip_pkt.c 
+
+
+SYSHDRS	      =
+all:	
+		$(MAKE) optall
+
+optall: 
+		$(MAKE) $(PROGRAM) CFLAGS="-O3 $(REMCFLAGS)"
+
+debugall:
+		$(MAKE) $(PROGRAM) CFLAGS="-g $(REMCFLAGS)"
+
+$(PROGRAM)::     $(OBJS) $(LIBS)
+		@echo "Linking clean sim: $(PROGRAM) ..."
+		$(LD) -r $(OBJS) $(LDFLAGS) $(LIBS) -o $(PROGRAM)
+		@echo "done"
+
+clean:;		rm -f $(OBJS) $(PROGRAM) core
+
+clobber:;	rm -f $(OBJS) $(PROGRAM) core tags
+
+depend:;	makedepend -o.o -- $(REMCFLAGS) -- $(SRCS)
+
+echo:;		@echo $(HDRS) $(SRCS)
+
+index:;		ctags -wx $(HDRS) $(SRCS)
+
+install::	$(PROGRAM)
+		@echo Installing $(PROGRAM) in $(DEST)
+#		@-strip $(PROGRAM)
+		@if [ $(DEST) != . ]; then \
+		(rm -f $(DEST)/$(PROGRAM); $(INSTALL) -f $(DEST) $(PROGRAM)); fi
+
+print:;		@$(PRINT) $(HDRS) $(SRCS)
+
+tags:           $(HDRS) $(SRCS); @ctags $(HDRS) $(SRCS)
+
+update:		$(DEST)/$(PROGRAM)
+
+# DO NOT DELETE THIS LINE -- make depend depends on it.
+
+ap2driver.o: /usr/include/stdio.h /usr/include/sys/types.h
+ap2driver.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+ap2driver.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+ap2driver.o: /usr/include/malloc.h /usr/include/stdlib.h assign2.h
+ap2driver.o: /usr/include/limits.h /usr/include/machine/limits.h
+ap2driver.o: /usr/include/sys/syslimits.h /usr/include/stddef.h
+assign2sap.o: /usr/include/stdio.h /usr/include/sys/types.h
+assign2sap.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+assign2sap.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+assign2sap.o: /usr/include/malloc.h /usr/include/stdlib.h assign2.h
+assign2sap.o: /usr/include/limits.h /usr/include/machine/limits.h
+assign2sap.o: /usr/include/sys/syslimits.h /usr/include/stddef.h
+fifo.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+fifo.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+fifo.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+fifo.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+fifo.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+fifo.o: ../latencyStats.h algorithm.h
+maxsize.o: /usr/include/string.h /usr/include/machine/ansi.h
+maxsize.o: /usr/include/sys/cdefs.h ../sim.h /usr/include/stdio.h
+maxsize.o: /usr/include/sys/types.h /usr/include/machine/types.h
+maxsize.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+maxsize.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+maxsize.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h
+maxsize.o: algorithm.h assign2.h /usr/include/limits.h
+maxsize.o: /usr/include/machine/limits.h /usr/include/sys/syslimits.h
+maxsize.o: /usr/include/stddef.h
+mcast_random.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+mcast_random.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+mcast_random.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+mcast_random.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h
+mcast_random.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h
+mcast_random.o: ../types.h ../latencyStats.h algorithm.h
+miscfns.o: /usr/include/string.h /usr/include/machine/ansi.h
+miscfns.o: /usr/include/sys/cdefs.h ../sim.h /usr/include/stdio.h
+miscfns.o: /usr/include/sys/types.h /usr/include/machine/types.h
+miscfns.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+miscfns.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+miscfns.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h rr.h
+miscfns.o: scheduleStats.h
+nullSchedulingAlgorithm.o: ../sim.h /usr/include/stdio.h
+nullSchedulingAlgorithm.o: /usr/include/sys/types.h /usr/include/sys/cdefs.h
+nullSchedulingAlgorithm.o: /usr/include/machine/ansi.h
+nullSchedulingAlgorithm.o: /usr/include/machine/types.h
+nullSchedulingAlgorithm.o: /usr/include/machine/endian.h
+nullSchedulingAlgorithm.o: /usr/include/stdlib.h /usr/include/math.h
+nullSchedulingAlgorithm.o: ../bitmap.h ../stat.h ../histogram.h ../lists.h
+nullSchedulingAlgorithm.o: ../switchStats.h ../types.h ../latencyStats.h
+nullSchedulingAlgorithm.o: algorithm.h
+pim.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+pim.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+pim.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+pim.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+pim.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+pim.o: ../latencyStats.h algorithm.h pim.h scheduleStats.h
+pri_fifo.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+pri_fifo.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+pri_fifo.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+pri_fifo.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+pri_fifo.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+pri_fifo.o: ../latencyStats.h algorithm.h
+pri_mcast_random.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+pri_mcast_random.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+pri_mcast_random.o: /usr/include/machine/types.h
+pri_mcast_random.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+pri_mcast_random.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+pri_mcast_random.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h
+pri_mcast_random.o: algorithm.h
+pri_slip_prime.o: /usr/include/string.h /usr/include/machine/ansi.h
+pri_slip_prime.o: /usr/include/sys/cdefs.h ../sim.h /usr/include/stdio.h
+pri_slip_prime.o: /usr/include/sys/types.h /usr/include/machine/types.h
+pri_slip_prime.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+pri_slip_prime.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+pri_slip_prime.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h
+pri_slip_prime.o: algorithm.h pri_rr.h scheduleStats.h miscfns.h
+pri_combo.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+pri_combo.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+pri_combo.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+pri_combo.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h ../stat.h
+pri_combo.o: ../histogram.h ../lists.h ../switchStats.h ../types.h
+pri_combo.o: ../latencyStats.h algorithm.h
+scheduleStats.o: ../sim.h /usr/include/stdio.h /usr/include/sys/types.h
+scheduleStats.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+scheduleStats.o: /usr/include/machine/types.h /usr/include/machine/endian.h
+scheduleStats.o: /usr/include/stdlib.h /usr/include/math.h ../bitmap.h
+scheduleStats.o: ../stat.h ../histogram.h ../lists.h ../switchStats.h
+scheduleStats.o: ../types.h ../latencyStats.h scheduleStats.h
+slip_prime.o: /usr/include/string.h /usr/include/machine/ansi.h
+slip_prime.o: /usr/include/sys/cdefs.h ../sim.h /usr/include/stdio.h
+slip_prime.o: /usr/include/sys/types.h /usr/include/machine/types.h
+slip_prime.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+slip_prime.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+slip_prime.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h
+slip_prime.o: algorithm.h rr.h scheduleStats.h miscfns.h
+slip_pkt.o: /usr/include/string.h /usr/include/machine/ansi.h
+slip_pkt.o: /usr/include/sys/cdefs.h ../sim.h /usr/include/stdio.h
+slip_pkt.o: /usr/include/sys/types.h /usr/include/machine/types.h
+slip_pkt.o: /usr/include/machine/endian.h /usr/include/stdlib.h
+slip_pkt.o: /usr/include/math.h ../bitmap.h ../stat.h ../histogram.h
+slip_pkt.o: ../lists.h ../switchStats.h ../types.h ../latencyStats.h
+slip_pkt.o: algorithm.h rr.h scheduleStats.h miscfns.h

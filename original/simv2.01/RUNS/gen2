@@ -1,0 +1,32 @@
+#!/bin/csh
+
+#set noclobber
+
+set PORTS = '2 8 16 32 64 128'
+set UTIL  = '0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90'
+#set PORTS = '2 8'
+#set UTIL  = '0.50 0.90'
+set LEN = '100000'
+set RUN = '01 02 03 04 05 06 07 08 09 10'
+set TRAF = 'bursty packet'
+set OUT  = 'defaultOutputAction packetOutputAction'
+
+set X = '02'
+set N = '-10'
+set EXE = ../sim.multa
+
+foreach P ($PORTS)
+	foreach U ($UTIL)
+		foreach R ($RUN)
+			nice $N $EXE -n 1 -i $P -o $P -l 100000 -u 0 -T packet -u $U \
+				-A slip_prime -n3 -O defaultOutputAction > OUTPUT/$X-output-prm-defOut-packet-$P-$U.$R
+
+			nice $N $EXE -n 1 -i $P -o $P -l 100000 -u 0 -T packet -u $U \
+				-A slip_prime -n3 -O packetOutputAction > OUTPUT/$X-output-prm-pktOut-packet-$P-$U.$R
+
+			nice $N $EXE -n 1 -i $P -o $P -l 100000 -u 0 -T packet -u $U \
+				-A slip_pkt -n3 -O packetOutputAction >   OUTPUT/$X-output-pkt-pktOut-packet-$P-$U.$R
+		end
+	end
+end
+

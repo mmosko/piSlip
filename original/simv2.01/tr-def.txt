@@ -1,0 +1,161 @@
+##################################################
+./sim -n 1 -i 2 -a 0 -b 2 -l 100 -u 0 -T packet -u 0.90 -A slip_prime -n 3 -O defaultOutputAction 
+# Date Thu May 27 11:55:23 1999
+# Machine multa.tear.com
+##################################################
+Randomly selected seed: Simulation using seed 927831323
+Skip to '-A'
+Skip to '-O'
+PARAMETERS
+----------
+Numswitches     1
+Simlength      100
+Switch 0 
+    Numinputs       2
+    Numoutputs      2 (cell 0, pkt 2)
+    PriorityLevels  1
+    InputAction     defaultInputAction
+    Algorithm       slip_prime
+    Fabric          crossbar
+    OutputAction    defaultOutputAction
+    Max cells per input buffer: INFINITE
+    Max cells per input FIFO: INFINITE
+numIterations 3
+    Input 0 traffic packet
+ Using default priority levels 
+Levels of priority 1
+priority 0   utilization 0.900000
+    Using default mean burst length
+    Burstlength 10.000000
+    Using default burst-by-burst destination switching probability
+    Burst-by-burst destination switching probability 1.000000
+    Destination changed burst by burst.
+    Input 1 traffic packet
+ Using default priority levels 
+Levels of priority 1
+priority 0   utilization 0.900000
+    Using default mean burst length
+    Burstlength 10.000000
+    Using default burst-by-burst destination switching probability
+    Burst-by-burst destination switching probability 1.000000
+    Destination changed burst by burst.
+ResetStatsTime 50
+Resetting stats for switch: 0 at time 0
+Resetting stats for switch: 0 at time 50
+
+
+
+===============================================================
+======================== RESULTS ==============================
+===============================================================
+Simulation stopped at time: 100
+Maximum memory used: 458752 bytes
+# Simulation runtime: 0 secs
+
+====================================================
+====================== SWITCH    0 =================
+====================================================
+  Traffic Information
+  -------------------
+  I/P  model  Util
+  0  packet  0.900000
+  (0,0)    0	0.440000
+  1  packet  0.920000
+
+
+  INPUT BUFFER ARRIVAL STATS
+  --------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    No Stats Enabled. 
+
+  INPUT BUFFER DEPARTURE STATS
+  ----------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    No Stats Enabled. 
+
+  INPUT BUFFER LATENCY STATS
+  --------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    No Stats Enabled. 
+
+  INPUT BUFFER TIME AVG OCCUPANCY STATS
+  -------------------------------------
+  I/P O/P   Pri  Avg   SD
+  -----------------------
+    No Stats Enabled. 
+
+
+  INPUT BUFFER ARRIVAL HISTOGRAMS
+  --------------------------
+    No Histograms Enabled. 
+
+  INPUT BUFFER DEPARTURE HISTOGRAMS
+  ----------------------------
+    No Histograms Enabled. 
+
+  INPUT BUFFER LATENCY HISTOGRAMS
+  --------------------------
+    No Histograms Enabled. 
+
+  INPUT BUFFER TIME AVG OCCUPANCY HISTOGRAMS
+  -------------------------------------
+    No Histograms Enabled. 
+
+  OUTPUT BUFFER ARRIVAL STATS
+  ---------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER DEPARTURE STATS
+  -----------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER LATENCY STATS
+  ---------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+  OUTPUT BUFFER TIME AVG OCCUPANCY STATS
+  --------------------------------------
+  O/P   Avg   SD
+  --------------
+    No Stats Enabled. 
+
+Avg Number Synchronized Output Schedulers:      0.44 0.82849261    (50)
+Avg Number of Iterations:      1.04 0.19595918    (50)
+Average Grant Latency    0.5612
+Average Accept Latency   0.0000
+
+  Latency statistics
+  ------------------
+                       Avg       SD     Number
+                     -------------------------
+     Input Latency:  8.4252874 5.3490405    (87)
+    Fabric Latency:         0        0    (87)
+    Output Latency:         0        0    (87)
+    Switch Latency:  8.4252874 5.3490405    (87)
+
+
+
+  Crossbar statistics
+  -------------------
+                       Avg       SD     Number
+                     -------------------------
+Match Size:              1.74 0.43863424    (50)
+
+  OUTPUT BURSTINESS
+  -----------------
+   O/P  Avg   SD   
+  -----------------
+    0    1.630   3.020
+    1    1.708   3.195
+-----------------------------
+Total Latency over all cells:  8.4252874 5.3490405    (87)
+-----------------------------

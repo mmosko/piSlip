@@ -1,0 +1,31 @@
+#!/bin/csh
+
+set noclobber
+
+set PORTS = '16'
+set UTIL  = '0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 0.95'
+set RUN = '01 02 03'
+#set RUN = '01 02 03 04 05'
+
+set X = '11'
+set N = '-10'
+set EXE = ../sim11.multa
+
+# initialize as numeric
+@ Z = 0
+foreach Z ($PORTS)
+	@ P = 2 * $Z
+	foreach R ($RUN)
+		foreach U ($UTIL)
+			nice $N $EXE -n 1 -i $P -a $Z -b $Z -l 100000 -u 0 -T vcpacket -u $U \
+				-A slip_prime -n3 -O defaultOutputAction > OUTPUT/$X-output-prm-defOut-packet-$P-$U.$R
+
+			nice $N $EXE -n 1 -i $P -a $Z -b $Z -l 100000 -u 0 -T vcpacket -u $U \
+				-A slip_prime -n3 -O packetOutputAction > OUTPUT/$X-output-prm-pktOut-packet-$P-$U.$R
+
+			nice $N $EXE -n 1 -i $P -a $Z -b $Z -l 100000 -u 0 -T vcpacket -u $U \
+				-A slip_pkt -n3 -O packetOutputAction >   OUTPUT/$X-output-pkt-pktOut-packet-$P-$U.$R
+		end
+	end
+end
+

@@ -1,0 +1,76 @@
+#!/bin/csh
+
+#
+# Run each test configuration file from the
+# input directory: TEST_INPS and compare with 
+# the output files in directory: TEST_OUTPS
+#
+
+if( $1 == "-create" ) then
+        goto CREATE
+endif
+
+
+echo --------------------------------------------------------------------
+echo Will perform regression test on each of the following config files:
+foreach file (TEST_INPS/*x*)
+        echo $file
+end
+echo --------------------------------------------------------------------
+echo --------------------------------------------------------------------
+
+set testNumber=0
+set numTestsFailed=0
+
+cd TEST_INPS
+foreach file (*x*)
+       # Extract cmd line from 1st line of config file
+       @ testNumber++
+       echo -n "  Test $testNumber : $file ...."
+       set CMD = `head -1 $file | sed 's/#//g'`
+			 echo $CMD
+       $CMD -f $file > /tmp/$file
+       awk '$1 !~ "#"' /tmp/$file > /tmp/${file}.testOutput
+       awk '$1 !~ "#"' ../TEST_OUTPS/$file > /tmp/${file}.expectedOutput
+       diff /tmp/${file}.testOutput /tmp/${file}.expectedOutput > /dev/null
+       if ( $status != 0 ) then
+        echo FAILED
+        echo Output files: /tmp/$file.testOutput /tmp/$file.expectedOutput
+        echo -------------------------------------------------------------
+        @ numTestsFailed++
+       else
+        echo OK.
+       endif
+end
+
+rm -f /tmp/$file.testOutput /tmp/$file.expectedOutput
+
+echo "############################"
+echo $testNumber tests completed.
+echo $numTestsFailed failed.
+echo "############################"
+
+exit
+
+CREATE:
+
+# Make test outputs
+echo --------------------------------------------------------------------
+echo Will create regression test outputs for each of the following config files:
+foreach file (TEST_INPS/*x*)
+        echo $file
+end
+echo --------------------------------------------------------------------
+
+set testNumber=0
+rm -f TEST_OUTPS/*.*
+
+cd TEST_INPS
+foreach file (*x*)
+       # Extract cmd line from 1st line of config file
+       @ testNumber++
+       echo Test $testNumber : $file
+       set CMD = `head -1 $file | sed 's/#//g'`
+			 echo $CMD
+       $CMD -f $file > ../TEST_OUTPS/$file
+end
